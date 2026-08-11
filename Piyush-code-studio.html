@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Piyush Photo Editor Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo">P</div>
+
+            <div>
+                <h1>Piyush Photo Editor <span>PRO</span></h1>
+                <p>Made by Piyush</p>
+            </div>
+        </div>
+
+        <div class="header-buttons">
+
+            <button onclick="undo()" title="Undo">
+                ↶
+            </button>
+
+            <button onclick="redo()" title="Redo">
+                ↷
+            </button>
+
+            <button onclick="resetEditor()">
+                Reset
+            </button>
+
+            <button class="download-btn" onclick="downloadImage()">
+                ⬇ Export
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="editor">
+
+        <!-- LEFT TOOLBAR -->
+
+        <aside class="toolbar">
+
+            <button class="tool active" onclick="showTool('adjust', this)">
+                <span>☷</span>
+                Adjust
+            </button>
+
+            <button class="tool" onclick="showTool('filters', this)">
+                <span>◈</span>
+                Filters
+            </button>
+
+            <button class="tool" onclick="showTool('transform', this)">
+                <span>⟳</span>
+                Transform
+            </button>
+
+            <button class="tool" onclick="showTool('draw', this)">
+                <span>✎</span>
+                Draw
+            </button>
+
+            <button class="tool" onclick="showTool('text', this)">
+                <span>T</span>
+                Text
+            </button>
+
+        </aside>
+
+
+        <!-- ================= CONTROL PANEL ================= -->
+
+        <aside class="panel">
+
+            <!-- ADJUST -->
+
+            <section id="adjust" class="tool-panel active-panel">
+
+                <h2>Basic Adjustments</h2>
+
+                <div class="control">
+
+                    <div>
+                        <label>Brightness</label>
+                        <span id="brightnessValue">100</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="brightness"
+                        min="0"
+                        max="200"
+                        value="100"
+                        oninput="updateAdjustments()"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <div>
+                        <label>Contrast</label>
+                        <span id="contrastValue">100</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="contrast"
+                        min="0"
+                        max="200"
+                        value="100"
+                        oninput="updateAdjustments()"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <div>
+                        <label>Saturation</label>
+                        <span id="saturationValue">100</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="saturation"
+                        min="0"
+                        max="200"
+                        value="100"
+                        oninput="updateAdjustments()"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <div>
+                        <label>Blur</label>
+                        <span id="blurValue">0</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="blur"
+                        min="0"
+                        max="20"
+                        value="0"
+                        oninput="updateAdjustments()"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <div>
+                        <label>Hue</label>
+                        <span id="hueValue">0</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="hue"
+                        min="-180"
+                        max="180"
+                        value="0"
+                        oninput="updateAdjustments()"
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- FILTERS -->
+
+            <section id="filters" class="tool-panel">
+
+                <h2>Filters</h2>
+
+                <div class="filter-grid">
+
+                    <button onclick="applyFilter('none')">
+                        Original
+                    </button>
+
+                    <button onclick="applyFilter('grayscale')">
+                        B&W
+                    </button>
+
+                    <button onclick="applyFilter('sepia')">
+                        Sepia
+                    </button>
+
+                    <button onclick="applyFilter('vintage')">
+                        Vintage
+                    </button>
+
+                    <button onclick="applyFilter('cool')">
+                        Cool
+                    </button>
+
+                    <button onclick="applyFilter('warm')">
+                        Warm
+                    </button>
+
+                    <button onclick="applyFilter('dramatic')">
+                        Dramatic
+                    </button>
+
+                    <button onclick="applyFilter('invert')">
+                        Invert
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSFORM -->
+
+            <section id="transform" class="tool-panel">
+
+                <h2>Transform</h2>
+
+                <div class="transform-buttons">
+
+                    <button onclick="rotateImage(-90)">
+                        ↺ Rotate Left
+                    </button>
+
+                    <button onclick="rotateImage(90)">
+                        ↻ Rotate Right
+                    </button>
+
+                    <button onclick="flipHorizontal()">
+                        ↔ Flip Horizontal
+                    </button>
+
+                    <button onclick="flipVertical()">
+                        ↕ Flip Vertical
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- DRAW -->
+
+            <section id="draw" class="tool-panel">
+
+                <h2>Drawing</h2>
+
+                <label>Brush Color</label>
+
+                <input
+                    type="color"
+                    id="brushColor"
+                    value="#ff006e"
+                >
+
+                <label>Brush Size</label>
+
+                <input
+                    type="range"
+                    id="brushSize"
+                    min="1"
+                    max="50"
+                    value="5"
+                >
+
+                <button class="full-btn" onclick="toggleDrawing()">
+                    ✎ Enable Drawing
+                </button>
+
+                <button class="full-btn" onclick="clearDrawing()">
+                    Clear Drawing
+                </button>
+
+            </section>
+
+
+            <!-- TEXT -->
+
+            <section id="text" class="tool-panel">
+
+                <h2>Add Text</h2>
+
+                <input
+                    type="text"
+                    id="textInput"
+                    placeholder="Enter your text..."
+                >
+
+                <input
+                    type="color"
+                    id="textColor"
+                    value="#ffffff"
+                >
+
+                <input
+                    type="number"
+                    id="textSize"
+                    value="40"
+                    min="10"
+                    max="150"
+                >
+
+                <button class="full-btn" onclick="addText()">
+                    + Add Text
+                </button>
+
+            </section>
+
+        </aside>
+
+
+        <!-- ================= CANVAS AREA ================= -->
+
+        <section class="workspace">
+
+            <div class="workspace-top">
+
+                <label class="upload-btn">
+
+                    📁 Upload Photo
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </label>
+
+                <span id="imageStatus">
+                    No image loaded
+                </span>
+
+            </div>
+
+
+            <div class="canvas-container">
+
+                <div id="emptyState">
+
+                    <div class="upload-icon">
+                        🖼️
+                    </div>
+
+                    <h2>Start Editing</h2>
+
+                    <p>
+                        Upload an image to begin editing
+                    </p>
+
+                    <label class="big-upload">
+
+                        Choose Photo
+
+                        <input
+                            type="file"
+                            id="imageInput2"
+                            accept="image/*"
+                            hidden
+                        >
+
+                    </label>
+
+                </div>
+
+                <canvas id="canvas"></canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <span>
+            © 2026 Piyush Photo Editor
+        </span>
+
+        <strong>
+            Made with ❤️ by Piyush
+        </strong>
+
+        <span>
+            Advanced Browser Photo Editor
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
